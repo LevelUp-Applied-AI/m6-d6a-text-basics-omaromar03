@@ -1,34 +1,50 @@
-# Core Skills Drill 6A — Text Processing & NLP Basics
+Overview
 
-Module 6 Week A drill for AI.SPIRE Applied AI & ML Systems.
+In this drill, I implemented core NLP preprocessing and analysis using spaCy.
+The goal is to transform raw text into structured linguistic information through tokenization, POS tagging, and Named Entity Recognition (NER).
 
-## Setup
-
-```bash
+  Setup
 pip install -r requirements.txt
 python -m spacy download en_core_web_sm
-```
 
-This installs spaCy for the first time in this course and downloads the spaCy English language model.
+This installs spaCy and downloads the English language model used throughout the drill.
 
-## Tasks
+ Tasks
 
-Complete the three functions in `drill.py`:
-1. `preprocess_text(text, stop_words)` — Tokenize with spaCy, drop punctuation/whitespace, lowercase, filter stop words
-2. `extract_linguistic_annotations(text)` — Extract (token, POS, dependency) tuples with spaCy
-3. `extract_entities(text)` — Extract named entities using spaCy Named Entity Recognition
+Implemented the following functions in drill.py:
 
-## Submission
+preprocess_text(text, stop_words)
+Tokenizes text using spaCy
+Removes punctuation and whitespace
+Converts tokens to lowercase
+Filters out stop words
+extract_linguistic_annotations(text)
+Extracts (token, POS, dependency) for each token
+extract_entities(text)
+Extracts named entities using spaCy NER
+Returns (entity_text, entity_label) tuples
+ How to Run
+python drill.py
+ Example Output
+Cleaned tokens: ['ipcc', 'released', 'latest', 'report', 'geneva', ...]
 
-1. Create a branch: `drill-6a-text-basics`
-2. Complete `drill.py`
-3. Open a PR to `main`
-4. Paste your PR URL into TalentLMS → Module 6 Week A → Drill 6A
+Annotations:
+The         DET      det
+IPCC        PROPN    nsubj
+released    VERB     ROOT
 
----
-
-## License
-
-This repository is provided for educational use only. See [LICENSE](LICENSE) for terms.
-
-You may clone and modify this repository for personal learning and practice, and reference code you wrote here in your professional portfolio. Redistribution outside this course is not permitted.
+Entities:
+IPCC        ORG
+Geneva      GPE
+Dubai       GPE
+ Key Learnings
+Text data is unstructured and requires preprocessing
+Tokenization is the first step in any NLP pipeline
+POS tagging helps understand grammatical structure
+NER extracts real-world entities from text
+Preprocessing must be aligned with the task (e.g., avoid lowercasing before NER)
+ Submission Steps
+Create a branch: drill-6a-text-basics
+Complete drill.py
+Open a PR to main
+Submit the PR URL on TalentLMS
